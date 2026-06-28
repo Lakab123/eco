@@ -1,25 +1,26 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { 
+import {
   FiShoppingCart, FiHeart, FiEye, FiInfo, FiShare2,
-  FiStar, 
+  FiStar,
 } from 'react-icons/fi'
 import { FaStore } from 'react-icons/fa'
-
+import { useNavigate } from 'react-router-dom'
 const ProductCard = ({ product }) => {
   const [isHovered, setIsHovered] = useState(false)
   const [isWishlisted, setIsWishlisted] = useState(false)
 
-  const { 
-    name, 
-    price, 
-    image, 
-    rating, 
+  const {
+    name,
+    price,
+    image,
+    rating,
     description,
     discount,
     store
   } = product
-
+  // Inside the component
+  const navigate = useNavigate()
   const renderRating = (rating) => {
     const stars = []
     const fullStars = Math.floor(rating)
@@ -55,8 +56,8 @@ const ProductCard = ({ product }) => {
     >
       {/* Product Image */}
       <div className="relative overflow-hidden aspect-square">
-        <img 
-          src={image} 
+        <img
+          src={image}
           alt={name}
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
           loading="lazy"
@@ -113,7 +114,14 @@ const ProductCard = ({ product }) => {
         {/* Store Name */}
         {store && (
           <div className="absolute bottom-2 left-2 px-2 py-0.5 bg-black/50 backdrop-blur-sm rounded-full text-white text-[10px] flex items-center gap-1">
-            <FaStore className="w-3 h-3" />
+            {/* Store Details - Navigate to Store */}
+            <button
+              onClick={() => navigate(`/store/${product.storeId || 'techhub'}`)}
+              className="p-2 bg-white/20 backdrop-blur-sm rounded-xl hover:bg-white/30 transition-all text-white"
+              title="Visit Store"
+            >
+              <FaStore className="w-5 h-5" />
+            </button>
             {store}
           </div>
         )}
@@ -124,7 +132,7 @@ const ProductCard = ({ product }) => {
         <h3 className="text-sm font-semibold text-gray-800 dark:text-white truncate">
           {name}
         </h3>
-        
+
         <p className="text-xs text-gray-500 dark:text-gray-400 mt-1 line-clamp-2 min-h-[32px]">
           {description}
         </p>
@@ -147,7 +155,7 @@ const ProductCard = ({ product }) => {
               </span>
             )}
           </div>
-          
+
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}

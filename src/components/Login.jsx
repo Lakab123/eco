@@ -4,10 +4,12 @@ import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import { useAdminAuth } from '../hooks/useAdminAuth'
 import { FiMail, FiLock, FiEye, FiEyeOff, FiUser, FiShield, FiUsers, FiLayout } from 'react-icons/fi'
-
+import { MdStorefront } from 'react-icons/md';
+import { useShopkeeperAuth } from '../hooks/useShopkeeperAuth'
 const Login = () => {
   const navigate = useNavigate()
   const { login, enableDemoMode } = useAuth()
+  const { enableDemoMode: enableShopkeeperDemo } = useShopkeeperAuth()
   const { login: adminLogin, enableDemoMode: enableAdminDemo } = useAdminAuth()
   const [showPassword, setShowPassword] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
@@ -33,21 +35,25 @@ const Login = () => {
     }, 1000)
   }
 
-  const handleDemoLogin = (userType) => {
-    if (userType === 'admin-dashboard') {
-      // Admin Dashboard Demo
-      enableAdminDemo()
-      navigate('/admin-dashboard/dashboard')
-    } else if (userType === 'super-admin') {
-      // Super Admin Demo
-      enableDemoMode('admin')
-      navigate('/admin/dashboard')
-    } else {
-      // Customer Demo
-      enableDemoMode('customer')
-      navigate('/')
-    }
+const handleDemoLogin = (userType) => {
+  if (userType === 'shopkeeper') {
+    // Shopkeeper Demo
+    enableShopkeeperDemo()
+    navigate('/shopkeeper/dashboard')
+  } else if (userType === 'admin-dashboard') {
+    // Admin Dashboard Demo
+    enableAdminDemo()
+    navigate('/admin-dashboard/dashboard')
+  } else if (userType === 'super-admin') {
+    // Super Admin Demo
+    enableDemoMode('admin')
+    navigate('/admin/dashboard')
+  } else {
+    // Customer Demo
+    enableDemoMode('customer')
+    navigate('/')
   }
+}
 
   const containerVariants = {
     hidden: { opacity: 0, y: 50 },
@@ -90,6 +96,13 @@ const Login = () => {
 
           {/* Demo Mode Buttons */}
           <motion.div variants={itemVariants} className="space-y-3 mb-6">
+            <button
+              onClick={() => handleDemoLogin('shopkeeper')}
+              className="w-full py-3 px-4 bg-gradient-to-r from-amber-500 to-orange-600 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-200 flex items-center justify-center gap-2"
+            >
+              <MdStorefront className="w-5 h-5" />
+              Continue as Shopkeeper Demo
+            </button>
             <button
               onClick={() => handleDemoLogin('customer')}
               className="w-full py-3 px-4 bg-gradient-to-r from-blue-500 to-cyan-600 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-200 flex items-center justify-center gap-2"
